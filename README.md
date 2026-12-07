@@ -1,6 +1,6 @@
 # Silitu Portfolio Website
 
-A modern, responsive personal portfolio website for Silitu, a 3rd year Software Engineering student.
+A modern, responsive personal portfolio website for Silitu, a 4th year Software Engineering student.
 
 ## Features
 
@@ -72,5 +72,5 @@ src/
 
 ## Contact Information
 
-- **Email**: [your-email@example.com]
-- **Phone**: [your-phone-number]
+- **Email**:silitu534@gmail.com.
+- **Phone**:0920350721
