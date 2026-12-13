@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, Linkedin, Github } from 'lucide-react';
+import { Mail, Send, Linkedin, Github } from 'lucide-react';
 import emailjs from 'emailjs-com';
 
 const Contact = ({ id, isDarkMode }) => {
@@ -16,17 +16,10 @@ const Contact = ({ id, isDarkMode }) => {
       color: 'text-blue-400'
     },
     {
-      icon: Phone,
-      label: 'Phone',
-      value: '0920350721',
-      href: 'tel:0920350721',
-      color: 'text-green-400'
-    },
-    {
       icon: Linkedin,
       label: 'LinkedIn',
       value: 'LinkedIn Profile',
-      //href: 'https://linkedin.com',
+      href: 'https://www.linkedin.com/in/silitu-agalu',
       color: 'text-blue-500'
     },
     {
@@ -35,6 +28,13 @@ const Contact = ({ id, isDarkMode }) => {
       value: 'GitHub Profile',
       href: 'https://github.com/Silitu-Agalu',
       color: 'text-gray-400'
+    },
+    {
+      icon: Send,
+      label: 'Telegram',
+      value: '@Si_el2021',
+      href: 'https://t.me/Si_el2021',
+      color: 'text-sky-400'
     },
   ];
 
@@ -98,8 +98,8 @@ const Contact = ({ id, isDarkMode }) => {
                   <motion.a
                     key={item.label}
                     href={item.href}
-                    target={item.label === 'LinkedIn' || item.label === 'GitHub' ? '_blank' : undefined}
-                    rel={item.label === 'LinkedIn' || item.label === 'GitHub' ? 'noopener noreferrer' : undefined}
+                    target={item.href.startsWith('http') ? '_blank' : undefined}
+                    rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}

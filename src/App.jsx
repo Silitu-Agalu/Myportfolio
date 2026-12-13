@@ -4,6 +4,7 @@ import Hero from './components/Hero';
 import About from './components/About';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
+import Experience from './components/Experience';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 
@@ -19,7 +20,7 @@ function App() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['home', 'about', 'skills', 'projects', 'contact'];
+      const sections = ['home', 'about', 'skills', 'projects', 'experience', 'contact'];
       const scrollPosition = window.scrollY + 100;
 
       for (const section of sections) {
@@ -57,6 +58,7 @@ function App() {
       <About id="about" isDarkMode={isDarkMode} />
       <Skills id="skills" isDarkMode={isDarkMode} />
       <Projects id="projects" isDarkMode={isDarkMode} />
+      <Experience id="experience" isDarkMode={isDarkMode} />
       <Contact id="contact" isDarkMode={isDarkMode} />
       <Footer isDarkMode={isDarkMode} />
     </div>
