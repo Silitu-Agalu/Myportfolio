@@ -68,7 +68,7 @@ export default function AboutSection() {
       id="about"
       className="min-h-screen bg-[#111727] text-white py-20 px-6 flex flex-col items-center justify-center"
     >
-      <div className="max-w-5xl w-full">
+      <div className="max-w-6xl w-full">
         {/* Section Title */}
         <div className="text-center mb-14">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#6C63FF] tracking-tight">
@@ -82,7 +82,7 @@ export default function AboutSection() {
         </div>
 
         {/* Main Content Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-[1.18fr_0.82fr] gap-6 items-stretch">
           {/* Left Column: Who I Am */}
           <div className="bg-[#1C2333] border border-white/5 rounded-xl p-7 md:p-8 shadow-lg hover:border-[#6C63FF]/30 transition-colors duration-300">
             <div className="flex items-center gap-3 mb-6">
@@ -164,6 +164,24 @@ export default function AboutSection() {
                 </p>
               </div>
             </div>
+
+            <a
+              href="/Silitu_Agalu_CV.pdf"
+              download="Silitu_Agalu_CV.pdf"
+              className="mt-6 inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#6C63FF] to-[#8B5CF6] px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-[#6C63FF]/20 transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#6C63FF]"
+            >
+              <svg
+                className="w-4 h-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2}
+                aria-hidden="true"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" d="M12 3v12m0 0l5-5m-5 5l-5-5M5 21h14" />
+              </svg>
+              Download CV
+            </a>
           </div>
 
           {/* Right Column: Highlights */}
