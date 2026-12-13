@@ -9,8 +9,8 @@ const Projects = ({ id, isDarkMode }) => {
       description: 'A clean calculator interface with support for basic arithmetic operations and instant results. Built with HTML, CSS, and JavaScript for fast browser usage.',
       technologies: ['HTML', 'CSS', 'JavaScript'],
       color: 'from-blue-500 to-cyan-500',
-      image: '/images/calculatorimage.png',
-      repo: 'https://github.com/Silitu-Agalu/Simple-calculator-app'
+      image: '/images/JobBridge.png',
+      repo: 'https://github.com/Silitu-Agalu/Internship-Job-finding-platform'
     },
     {
       title: 'Weather App',
@@ -57,7 +57,7 @@ const Projects = ({ id, isDarkMode }) => {
               transition={{ duration: 0.6, delay: index * 0.2 }}
             >
               <div className={`rounded-2xl overflow-hidden shadow-xl border h-full card-hover group ${isDarkMode ? 'bg-card border-gray-800' : 'bg-lightCard border-gray-200'}`}>
-                <div className={`h-48 bg-gradient-to-r ${project.color} flex items-center justify-center p-4`}>
+                <div className={`h-48 bg-gradient-to-r ${project.color} flex items-center justify-center p-2`}>
                   <img
                     src={project.image}
                     alt={project.title}

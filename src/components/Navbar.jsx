@@ -27,7 +27,7 @@ const Navbar = ({ activeSection, isDarkMode, setIsDarkMode }) => {
         <div className="flex items-center justify-between h-16">
           <div className="flex-shrink-0">
             <a href="#home" onClick={(e) => scrollToSection(e, '#home')} className="text-2xl font-bold gradient-text">
-              Silitu
+              Silitu Agalu
             </a>
           </div>
 
