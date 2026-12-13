@@ -3,16 +3,21 @@
 @tailwind utilities;
 
 @layer base {
-  * {
+  html {
     @apply scroll-smooth;
+    scroll-padding-top: 5rem;
   }
-  
+
   body {
-    @apply bg-light text-lightText font-sans;
+    @apply min-w-[320px] bg-light text-lightText font-sans antialiased;
   }
 
   .dark body {
     @apply bg-darker text-gray-100;
+  }
+
+  ::selection {
+    @apply bg-primary/30 text-white;
   }
 }
 
@@ -26,6 +31,20 @@
   }
   
   .card-hover {
-    @apply transition-all duration-300 hover:scale-105 hover:shadow-xl hover:shadow-primary/20;
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-primary/10;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
