@@ -1,231 +1,227 @@
+
 import React from 'react';
-import { motion } from 'framer-motion';
-import {
-  Brain,
-  Code2,
-  Database,
-  Download,
-  GraduationCap,
-  RefreshCw,
-  Target,
-  Users,
-  Wrench,
-} from 'lucide-react';
 
-const About = ({ id, isDarkMode }) => {
-  const technologies = [
-    { category: 'Frontend', items: ['HTML', 'CSS', 'JavaScript', 'React.js'], icon: Code2 },
-    { category: 'Backend', items: ['Node.js', 'Express.js'], icon: Wrench },
-    { category: 'Database', items: ['MongoDB', 'Mongoose'], icon: Database },
-    { category: 'Tools', items: ['Git', 'GitHub', 'VS Code'], icon: Code2 },
-  ];
+const highlights = [
+  {
+    title: 'Career Goals',
+    description:
+      'My goal is to become a skilled Full-Stack Software Engineer, building scalable and reliable applications that solve real-world problems. I also aspire to explore AI and Machine Learning to create more innovative solutions.',
+    icon: (
+      <svg
+        className="w-5 h-5 text-[#7C83FD]"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        strokeWidth={2}
+      >
+        <circle cx="12" cy="12" r="9" />
+        <circle cx="12" cy="12" r="5" />
+        <circle cx="12" cy="12" r="1.5" fill="currentColor" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Technical Focus',
+    description:
+      'Focused on modern full-stack web development using React, JavaScript, Tailwind CSS, Node.js, Express.js, and MongoDB, while strengthening my knowledge of software architecture and engineering best practices.',
+    icon: (
+      <svg
+        className="w-5 h-5 text-[#7C83FD]"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        strokeWidth={2}
+      >
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d="M8 9l-3 3 3 3m8-6l3 3-3 3"
+        />
+      </svg>
+    ),
+  },
+  {
+    title: 'Passion',
+    description:
+      'I enjoy transforming complex problems into simple, intuitive digital experiences. I love learning by building projects, exploring new technologies, collaborating with developers, and turning ideas into useful solutions.',
+    icon: (
+      <svg
+        className="w-5 h-5 text-[#7C83FD]"
+        fill="none"
+        viewBox="0 0 24 24"
+        stroke="currentColor"
+        strokeWidth={2}
+      >
+        <path
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"
+        />
+      </svg>
+    ),
+  },
+];
 
-  const strengths = [
-    { label: 'Problem-solving', icon: Brain },
-    { label: 'Teamwork', icon: Users },
-    { label: 'Adaptability', icon: RefreshCw },
-    { label: 'Continuous learning', icon: Code2 },
-  ];
-
-  const headingClass = isDarkMode ? 'text-white' : 'text-lightText';
-  const bodyClass = isDarkMode ? 'text-gray-300' : 'text-gray-600';
-  const mutedClass = isDarkMode ? 'text-gray-400' : 'text-gray-500';
-  const dividerClass = isDarkMode ? 'border-white/10' : 'border-gray-200';
-
+export default function AboutSection() {
   return (
     <section
-      id={id}
-      aria-labelledby="about-heading"
-      className={`relative isolate overflow-hidden py-20 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 ${
-        isDarkMode ? 'bg-[#080D1B]' : 'bg-[#F7F8FC]'
-      }`}
+      id="about"
+      className="min-h-screen bg-[#111727] text-white py-20 px-6 flex flex-col items-center justify-center"
     >
-      <div
-        aria-hidden="true"
-        className={`absolute top-0 right-0 -z-10 h-72 w-72 max-w-[80vw] rounded-full blur-3xl pointer-events-none ${
-          isDarkMode ? 'bg-primary/[0.12]' : 'bg-primary/[0.08]'
-        }`}
-      />
-      <div
-        aria-hidden="true"
-        className={`absolute bottom-0 left-0 -z-10 h-64 w-64 max-w-[80vw] rounded-full blur-3xl pointer-events-none ${
-          isDarkMode ? 'bg-secondary/[0.07]' : 'bg-secondary/[0.05]'
-        }`}
-      />
-
-      <div className="relative max-w-7xl mx-auto">
-        <motion.header
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.5 }}
-          className="mb-12 sm:mb-16"
-        >
-          <p className="flex items-center gap-3 text-primary text-xs sm:text-sm font-semibold tracking-[0.2em] uppercase mb-4">
-            <span className="h-px w-8 bg-primary/70" />
-            Get to know me
+      <div className="max-w-5xl w-full">
+        {/* Section Title */}
+        <div className="text-center mb-14">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#6C63FF] tracking-tight">
+            About Me
+          </h2>
+          <div className="w-16 h-1 bg-[#6C63FF] mx-auto mt-3 rounded-full" />
+          <p className="text-[#9CA3AF] mt-5 max-w-2xl mx-auto text-base sm:text-lg leading-7 sm:leading-8">
+            Get to know my journey, technical interests, and aspirations as
+            a Software Engineering student and aspiring Full-Stack Developer.
           </p>
-          <div className="grid lg:grid-cols-[1fr_0.7fr] gap-5 lg:gap-12 items-end">
-            <div>
-              <h2
-                id="about-heading"
-                className={`text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight ${headingClass}`}
-              >
-                About <span className="gradient-text">Me</span>
-              </h2>
-              <div className="w-20 h-1 gradient-bg mt-5 rounded-full" />
-            </div>
-            <p className={`max-w-lg lg:justify-self-end text-base sm:text-lg leading-7 ${bodyClass}`}>
-              A software engineering student drawn to thoughtful products,
-              practical problem-solving, and the craft of building for the web.
-            </p>
-          </div>
-        </motion.header>
+        </div>
 
-        <div className="grid lg:grid-cols-[1.08fr_0.92fr] gap-12 lg:gap-20 items-start">
-          <motion.div
-            initial={{ opacity: 0, x: -18 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.55 }}
-            className="relative"
-          >
-            <div
-              aria-hidden="true"
-              className={`absolute -left-4 top-1 bottom-1 w-px ${
-                isDarkMode
-                  ? 'bg-gradient-to-b from-primary/80 via-primary/15 to-transparent'
-                  : 'bg-gradient-to-b from-primary/60 via-primary/10 to-transparent'
-              }`}
-            />
-            <div className="pl-5 sm:pl-8">
-              <div
-                className={`inline-flex flex-wrap items-center gap-2 rounded-full border px-3 py-1.5 mb-6 text-xs sm:text-sm ${
-                  isDarkMode
-                    ? 'border-white/10 bg-white/[0.03] text-gray-300'
-                    : 'border-gray-200 bg-white/70 text-gray-600'
-                }`}
-              >
-                <GraduationCap size={15} className="text-primary" />
-                <span>4th-year Software Engineering student</span>
-                <span className={`hidden sm:inline ${mutedClass}`}>·</span>
-                <span className="text-primary">Bahir Dar University</span>
-              </div>
-              <p className="text-primary text-xs font-semibold tracking-[0.18em] uppercase mb-2">
-                My story
-              </p>
-              <h3 className={`text-4xl sm:text-5xl font-bold leading-tight tracking-tight mb-5 ${headingClass}`}>
-                Silitu <span className="gradient-text">Agalu</span>
-              </h3>
-              <p className={`text-sm sm:text-base font-medium mb-5 ${mutedClass}`}>
-                Software Engineering · Full-Stack Web Development
-              </p>
-              <p className={`${bodyClass} text-base sm:text-lg leading-8 mb-4`}>
-                My journey has grown from learning programming fundamentals to
-                building practical web applications. I enjoy seeing an idea
-                take shape from the user interface through to the data behind it.
-              </p>
-              <p className={`${bodyClass} text-base sm:text-lg leading-8 mb-8`}>
-                I’m drawn to full-stack development and solving real problems
-                with software that is reliable, responsive, and easy to use.
-                I’m ready to learn from an experienced team and contribute
-                through an internship.
-              </p>
-
-              <div className="flex flex-col sm:flex-row sm:items-center gap-4">
-                <a
-                  href="/Silitu_Agalu_CV.pdf"
-                  download="Silitu_Agalu_CV.pdf"
-                  className={`group inline-flex w-fit items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-semibold transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
-                    isDarkMode
-                      ? 'border-primary/35 bg-primary/[0.08] text-gray-100 hover:border-primary/60 hover:bg-primary/[0.14]'
-                      : 'border-primary/30 bg-primary/[0.05] text-lightText hover:border-primary/50 hover:bg-primary/[0.1]'
-                  }`}
+        {/* Main Content Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          {/* Left Column: Who I Am */}
+          <div className="bg-[#1C2333] border border-white/5 rounded-xl p-7 md:p-8 shadow-lg hover:border-[#6C63FF]/30 transition-colors duration-300">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-10 h-10 rounded-lg bg-[#272F45] flex items-center justify-center">
+                <svg
+                  className="w-5 h-5 text-[#7C83FD]"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  strokeWidth={2}
                 >
-                  <Download size={16} className="text-primary transition-transform duration-300 group-hover:translate-y-0.5" />
-                  Download My CV
-                </a>
-                <span className={`text-sm ${mutedClass}`}>
-                  Open to internship opportunities
-                </span>
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M12 14l9-5-9-5-9 5 9 5z"
+                  />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M12 14l6.16-3.422A12.083 12.083 0 0118 20.5a12.083 12.083 0 01-12 0 12.083 12.083 0 01-.16-9.922L12 14z"
+                  />
+                </svg>
+              </div>
+              <h3 className="text-xl sm:text-2xl font-bold text-white">
+                Who I Am
+              </h3>
+            </div>
+
+            <div className="space-y-4 text-base sm:text-lg leading-7 sm:leading-8 text-[#A7B0C0]">
+              <p>
+                I'm a 4th-year Software Engineering student at Bahir Dar
+                University, Ethiopia, passionate about technology,
+                software development, and solving real-world problems
+                through innovative digital solutions.
+              </p>
+
+              <p>
+                My journey into software development started with
+                curiosity and a desire to understand how technology
+                works. Starting with limited resources, I gradually
+                built my knowledge through self-learning, hands-on
+                practice, and developing personal and collaborative
+                projects.
+              </p>
+
+              <p>
+                Over time, I've developed practical experience with
+                modern web technologies, including React, JavaScript,
+                Tailwind CSS, Node.js, Express.js, and MongoDB.
+                I've also gained experience collaborating with
+                developers, managing Git branches, and contributing
+                to real-world project workflows.
+              </p>
+
+              <p>
+                I believe great software combines thoughtful design,
+                clean code, and meaningful functionality. I'm always
+                eager to learn, solve challenging problems, and
+                grow as a software engineer.
+              </p>
+            </div>
+
+            {/* Personal Details */}
+            <div className="mt-7 pt-6 border-t border-white/10 grid grid-cols-2 gap-4">
+              <div>
+                <p className="text-sm text-[#7C83FD] mb-1">
+                  Education
+                </p>
+                <p className="text-sm sm:text-base text-white font-medium">
+                  Software Engineering
+                </p>
+              </div>
+              <div>
+                <p className="text-sm text-[#7C83FD] mb-1">
+                  University
+                </p>
+                <p className="text-sm sm:text-base text-white font-medium">
+                  Bahir Dar University
+                </p>
               </div>
             </div>
-          </motion.div>
+          </div>
 
-          <motion.aside
-            initial={{ opacity: 0, x: 18 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.55, delay: 0.08 }}
-            aria-label="Professional highlights"
-            className={`lg:mt-2 lg:border-l lg:pl-9 ${
-              isDarkMode ? 'lg:border-white/10' : 'lg:border-gray-200'
-            }`}
-          >
-            <div className={`flex items-center justify-between border-b pb-4 mb-1 ${dividerClass}`}>
-              <h3 className={`text-sm font-semibold tracking-wide ${headingClass}`}>
-                Professional Highlights
-              </h3>
-              <span className={`text-xs tracking-[0.14em] ${mutedClass}`}>01 — 03</span>
-            </div>
+          {/* Right Column: Highlights */}
+          <div className="flex flex-col gap-4">
+            {highlights.map((item) => (
+              <div
+                key={item.title}
+                className="bg-[#1C2333] border border-white/5 rounded-xl p-6 shadow-lg flex items-start gap-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#6C63FF]/40 hover:shadow-xl"
+              >
+                {/* Icon Badge */}
+                <div className="w-11 h-11 rounded-xl bg-[#272F45] flex items-center justify-center shrink-0">
+                  {item.icon}
+                </div>
 
-            <div className={`py-6 border-b ${dividerClass}`}>
-              <div className="flex gap-4">
-                <Target size={19} strokeWidth={1.7} className="mt-0.5 shrink-0 text-primary" />
+                {/* Text Content */}
                 <div>
-                  <h4 className={`font-semibold mb-2 ${headingClass}`}>Career direction</h4>
-                  <p className={`text-sm leading-6 ${bodyClass}`}>
-                    Become a skilled Full-Stack Software Engineer and contribute
-                    to meaningful software projects while gaining practical
-                    industry experience.
+                  <h4 className="text-lg font-bold text-white mb-2">
+                    {item.title}
+                  </h4>
+                  <p className="text-sm sm:text-base leading-6 sm:leading-7 text-[#A7B0C0]">
+                    {item.description}
                   </p>
                 </div>
               </div>
-            </div>
+            ))}
 
-            <div className={`py-6 border-b ${dividerClass}`}>
-              <div className="flex gap-4">
-                <Code2 size={19} strokeWidth={1.7} className="mt-0.5 shrink-0 text-primary" />
-                <div className="min-w-0 flex-1">
-                  <h4 className={`font-semibold mb-3 ${headingClass}`}>Technical focus</h4>
-                  <div className="space-y-2.5">
-                    {technologies.map(({ category, items, icon: Icon }) => (
-                      <div key={category} className="flex flex-wrap gap-x-3 gap-y-1">
-                        <span className={`inline-flex items-center gap-1.5 w-[6.25rem] text-xs font-medium ${mutedClass}`}>
-                          <Icon size={13} className="text-primary/80" />
-                          {category}
-                        </span>
-                        <span className={`flex-1 text-sm leading-5 ${bodyClass}`}>
-                          {items.join(' · ')}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
+            {/* Additional Highlight */}
+            <div className="bg-gradient-to-br from-[#27265A] to-[#1C2333] border border-[#6C63FF]/20 rounded-xl p-6 shadow-lg">
+              <div className="flex items-center gap-3 mb-3">
+                <div className="w-10 h-10 rounded-lg bg-[#6C63FF]/20 flex items-center justify-center">
+                  <svg
+                    className="w-5 h-5 text-[#9B9EFF]"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                    strokeWidth={2}
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      d="M13 10V3L4 14h7v7l9-11h-7z"
+                    />
+                  </svg>
                 </div>
+                <h4 className="text-lg font-bold text-white">
+                  Beyond the Code
+                </h4>
               </div>
+              <p className="text-sm sm:text-base leading-6 sm:leading-7 text-[#B8B8D8]">
+                I believe growth comes from continuous learning,
+                teamwork, and practical experience. Every project
+                is an opportunity to improve my skills, exchange
+                ideas, and build something meaningful.
+              </p>
             </div>
-
-            <div className="pt-6">
-              <div className="flex gap-4">
-                <Users size={19} strokeWidth={1.7} className="mt-0.5 shrink-0 text-primary" />
-                <div>
-                  <h4 className={`font-semibold mb-3 ${headingClass}`}>What I bring</h4>
-                  <ul className="flex flex-wrap gap-x-5 gap-y-2">
-                    {strengths.map(({ label, icon: Icon }) => (
-                      <li key={label} className={`inline-flex items-center gap-1.5 text-sm ${bodyClass}`}>
-                        <Icon size={14} className="text-primary/80" />
-                        {label}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </motion.aside>
+          </div>
         </div>
       </div>
     </section>
   );
-};
-
-export default About;
+}

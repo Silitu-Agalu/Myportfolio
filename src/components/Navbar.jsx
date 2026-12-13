@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Menu, X, Moon, Sun } from 'lucide-react';
+import { Menu, Moon, Sun, X } from 'lucide-react';
 
 const Navbar = ({ activeSection, isDarkMode, setIsDarkMode }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -12,84 +12,129 @@ const Navbar = ({ activeSection, isDarkMode, setIsDarkMode }) => {
     { name: 'Contact', href: '#contact' },
   ];
 
-  const scrollToSection = (e, href) => {
-    e.preventDefault();
-    const element = document.getElementById(href.replace('#', ''));
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-      setIsOpen(false);
-    }
+  const scrollToSection = (event, href) => {
+    event.preventDefault();
+    document.getElementById(href.slice(1))?.scrollIntoView({ behavior: 'smooth' });
+    setIsOpen(false);
   };
 
+  const mutedLink = isDarkMode
+    ? 'text-gray-400 hover:text-white'
+    : 'text-gray-600 hover:text-gray-950';
+
+  const themeToggle = (
+    <button
+      type="button"
+      onClick={() => setIsDarkMode(!isDarkMode)}
+      aria-label={`Switch to ${isDarkMode ? 'light' : 'dark'} mode`}
+      title={`Switch to ${isDarkMode ? 'light' : 'dark'} mode`}
+      className={`flex h-10 w-10 items-center justify-center rounded-full border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+        isDarkMode
+          ? 'border-white/10 bg-white/[0.04] text-gray-300 hover:bg-white/[0.08] hover:text-white'
+          : 'border-gray-200 bg-white text-gray-600 hover:bg-gray-100 hover:text-gray-950'
+      }`}
+    >
+      {isDarkMode ? <Sun size={18} /> : <Moon size={18} />}
+    </button>
+  );
+
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b ${isDarkMode ? 'bg-darker/90 border-gray-800' : 'bg-white/90 border-gray-200'}`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <div className="flex-shrink-0">
-            <a href="#home" onClick={(e) => scrollToSection(e, '#home')} className="text-2xl font-bold gradient-text">
-              Silitu Agalu
-            </a>
-          </div>
+    <nav
+      aria-label="Primary navigation"
+      className={`fixed inset-x-0 top-0 z-50 border-b backdrop-blur-xl ${
+        isDarkMode
+          ? 'border-white/[0.07] bg-[#080D1B]/85'
+          : 'border-gray-200/80 bg-white/85'
+      }`}
+    >
+      <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <a
+          href="#home"
+          onClick={(event) => scrollToSection(event, '#home')}
+          className="group inline-flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+        >
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl gradient-bg text-sm font-bold text-white shadow-lg shadow-primary/20 transition-transform group-hover:-rotate-3">
+            S
+          </span>
+          <span className={`text-base font-semibold tracking-tight ${isDarkMode ? 'text-white' : 'text-lightText'}`}>
+            Silitu <span className="gradient-text">Agalu</span>
+          </span>
+        </a>
 
-          <div className="hidden md:flex items-center space-x-4">
-            <div className="ml-10 flex items-baseline space-x-4">
-              {navItems.map((item) => (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  onClick={(e) => scrollToSection(e, item.href)}
-                  className={`px-3 py-2 rounded-md text-sm font-medium transition-all duration-300 ${
-                    activeSection === item.href.replace('#', '')
-                      ? 'gradient-bg text-white'
-                      : isDarkMode ? 'text-gray-300 hover:text-white hover:bg-gray-800' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
+        <div className="hidden items-center gap-7 md:flex">
+          {navItems.map((item) => {
+            const isActive = activeSection === item.href.slice(1);
+
+            return (
+              <a
+                key={item.name}
+                href={item.href}
+                onClick={(event) => scrollToSection(event, item.href)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`relative py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary ${
+                  isActive ? 'text-primary' : mutedLink
+                }`}
+              >
+                {item.name}
+                <span
+                  className={`absolute inset-x-0 -bottom-px h-0.5 rounded-full gradient-bg transition-transform duration-300 ${
+                    isActive ? 'scale-x-100' : 'scale-x-0'
                   }`}
-                >
-                  {item.name}
-                </a>
-              ))}
-            </div>
-            <button
-              onClick={() => setIsDarkMode(!isDarkMode)}
-              className={`p-2 rounded-lg transition-all duration-300 ${isDarkMode ? 'bg-gray-800 text-gray-300 hover:text-white' : 'bg-gray-100 text-gray-600 hover:text-gray-900'}`}
-            >
-              {isDarkMode ? <Sun size={20} /> : <Moon size={20} />}
-            </button>
-          </div>
+                />
+              </a>
+            );
+          })}
+          {themeToggle}
+        </div>
 
-          <div className="md:hidden flex items-center gap-2">
-            <button
-              onClick={() => setIsDarkMode(!isDarkMode)}
-              className={`p-2 rounded-lg transition-all duration-300 ${isDarkMode ? 'bg-gray-800 text-gray-300' : 'bg-gray-100 text-gray-600'}`}
-            >
-              {isDarkMode ? <Sun size={20} /> : <Moon size={20} />}
-            </button>
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className={`inline-flex items-center justify-center p-2 rounded-md focus:outline-none ${isDarkMode ? 'text-gray-400 hover:text-white hover:bg-gray-800' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'}`}
-            >
-              {isOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
+        <div className="flex items-center gap-2 md:hidden">
+          {themeToggle}
+          <button
+            type="button"
+            onClick={() => setIsOpen(!isOpen)}
+            aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={isOpen}
+            aria-controls="mobile-navigation"
+            className={`flex h-10 w-10 items-center justify-center rounded-full border transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary ${
+              isDarkMode
+                ? 'border-white/10 text-gray-300 hover:bg-white/[0.06]'
+                : 'border-gray-200 text-gray-600 hover:bg-gray-100'
+            }`}
+          >
+            {isOpen ? <X size={19} /> : <Menu size={19} />}
+          </button>
         </div>
       </div>
 
       {isOpen && (
-        <div className={`md:hidden border-b ${isDarkMode ? 'bg-darker border-gray-800' : 'bg-white border-gray-200'}`}>
-          <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-            {navItems.map((item) => (
-              <a
-                key={item.name}
-                href={item.href}
-                onClick={(e) => scrollToSection(e, item.href)}
-                className={`block px-3 py-2 rounded-md text-base font-medium transition-all duration-300 ${
-                  activeSection === item.href.replace('#', '')
-                    ? 'gradient-bg text-white'
-                    : isDarkMode ? 'text-gray-300 hover:text-white hover:bg-gray-800' : 'text-gray-600 hover:text-gray-900 hover:bg-gray-100'
-                }`}
-              >
-                {item.name}
-              </a>
-            ))}
+        <div
+          id="mobile-navigation"
+          className={`border-t px-4 pb-4 pt-2 md:hidden ${
+            isDarkMode ? 'border-white/[0.07] bg-[#080D1B]' : 'border-gray-200 bg-white'
+          }`}
+        >
+          <div className="mx-auto max-w-7xl space-y-1">
+            {navItems.map((item) => {
+              const isActive = activeSection === item.href.slice(1);
+
+              return (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  onClick={(event) => scrollToSection(event, item.href)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${
+                    isActive
+                      ? isDarkMode
+                        ? 'bg-primary/10 text-violet-300'
+                        : 'bg-primary/[0.07] text-primary'
+                      : mutedLink
+                  }`}
+                >
+                  {item.name}
+                </a>
+              );
+            })}
           </div>
         </div>
       )}
