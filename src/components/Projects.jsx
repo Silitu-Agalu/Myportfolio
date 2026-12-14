@@ -43,6 +43,15 @@ const Projects = ({ id, isDarkMode }) => {
       accent: 'from-blue-500/20 via-cyan-400/10 to-transparent',
       number: '03',
     },
+    {
+      title: 'Local Technician Management Platform',
+      description:
+        'A service hub that helps people find trusted local technicians, explore available services, and book and communicate with professionals for home and business needs.',
+      image: '/images/localTechimage.png',
+      icon: Wrench,
+      accent: 'from-blue-500/20 via-cyan-400/10 to-transparent',
+      number: '04',
+    },
   ];
 
   return (
@@ -85,7 +94,18 @@ const Projects = ({ id, isDarkMode }) => {
           </div>
         </motion.header>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 ">
+        <p className={`mb-3 flex items-center justify-end gap-2 text-xs ${
+          isDarkMode ? 'text-gray-400' : 'text-gray-500'
+        }`}>
+          Scroll horizontally to explore
+          <ArrowUpRight aria-hidden="true" size={14} className="rotate-45" />
+        </p>
+
+        <div
+          aria-label="Featured projects"
+          className="flex snap-x snap-mandatory gap-5 overflow-x-auto overscroll-x-contain pb-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary sm:gap-5 lg:gap-6"
+          tabIndex={0}
+        >
           {projects.map((project, index) => {
             const Icon = project.icon;
 
@@ -96,7 +116,7 @@ const Projects = ({ id, isDarkMode }) => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.08 }}
-                className={`group flex h-full min-h-[440px] flex-col overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-1 ${
+                className={`group flex min-h-[440px] w-[min(88vw,24rem)] shrink-0 snap-start flex-col overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-1 sm:w-[calc((100%-1.25rem)/2)] lg:w-[calc((100%-3rem)/3)] ${
                   isDarkMode
                     ? 'border-white/[0.08] bg-[#0b1325] hover:border-primary/35 hover:shadow-2xl hover:shadow-primary/[0.08]'
                     : 'border-gray-200 bg-white hover:border-primary/30 hover:shadow-2xl hover:shadow-primary/[0.08]'
@@ -154,34 +174,40 @@ const Projects = ({ id, isDarkMode }) => {
                     {project.description}
                   </p>
 
-                  <div className="mt-auto flex items-center gap-3">
-                    <a
-                      href={project.live || 'https://internship-job-finding-platform-five.vercel.app/'}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="group/view inline-flex flex-1 items-center justify-center gap-2 rounded-lg gradient-bg px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-primary/15 transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110"
-                    >
-                      <ArrowUpRight
-                        size={16}
-                        className="transition-transform duration-300 group-hover/view:translate-x-0.5 group-hover/view:-translate-y-0.5"
-                      />
-                      View
-                    </a>
-                    <a
-                      href={project.repo}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`View ${project.title} source code on GitHub`}
-                      className={`inline-flex flex-1 items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-semibold transition-all duration-300 ${
-                        isDarkMode
-                          ? 'border-white/10 text-gray-200 hover:border-primary/40 hover:text-primary'
-                          : 'border-gray-200 text-lightText hover:border-primary/30 hover:text-primary'
-                      }`}
-                    >
-                      <Github size={16} />
-                      GitHub
-                    </a>
-                  </div>
+                  {(project.live || project.repo) && (
+                    <div className="mt-auto flex items-center gap-3">
+                      {project.live && (
+                        <a
+                          href={project.live}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="group/view inline-flex flex-1 items-center justify-center gap-2 rounded-lg gradient-bg px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-primary/15 transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110"
+                        >
+                          <ArrowUpRight
+                            size={16}
+                            className="transition-transform duration-300 group-hover/view:translate-x-0.5 group-hover/view:-translate-y-0.5"
+                          />
+                          View
+                        </a>
+                      )}
+                      {project.repo && (
+                        <a
+                          href={project.repo}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`View ${project.title} source code on GitHub`}
+                          className={`inline-flex flex-1 items-center justify-center gap-2 rounded-lg border px-4 py-2.5 text-sm font-semibold transition-all duration-300 ${
+                            isDarkMode
+                              ? 'border-white/10 text-gray-200 hover:border-primary/40 hover:text-primary'
+                              : 'border-gray-200 text-lightText hover:border-primary/30 hover:text-primary'
+                          }`}
+                        >
+                          <Github size={16} />
+                          GitHub
+                        </a>
+                      )}
+                    </div>
+                  )}
                 </div>
               </motion.article>
             );
