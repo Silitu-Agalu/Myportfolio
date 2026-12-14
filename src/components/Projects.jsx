@@ -9,6 +9,7 @@ const Projects = ({ id, isDarkMode }) => {
       description:
         'A career-focused platform that helps job seekers discover opportunities, explore roles, and connect with employers through a clear and accessible application experience.',
       image: '/images/JobBridge.png',
+      live: 'https://internship-job-finding-platform-five.vercel.app/',
       repo: 'https://github.com/Silitu-Agalu/Internship-Job-finding-platform',
       icon: Briefcase,
       accent: 'from-indigo-500/20 via-primary/10 to-transparent',
@@ -32,11 +33,12 @@ const Projects = ({ id, isDarkMode }) => {
       repo: 'https://github.com/Silitu-Agalu',
     },
     {
-      title: 'Local Technician Service System',
+      title: 'Barber queue managment system',
       description:
-        'A service platform that connects customers with local technicians, supporting service requests, appointments, and clearer communication throughout the booking process.',
-      image: '/images/localTechimage.png',
-      repo: 'https://github.com/Silitu-Agalu/Local-Technician-Service-System',
+        'A barbershop marketplace that helps customers discover nearby shops, explore available services and pricing, and book appointments, while giving barbers and shop owners tools to manage listings and availability.',
+      image: '/images/barber.png',
+      live: 'https://www.ethioketeros.com/shops',
+      repo: 'https://github.com/chale21/barber_learnstartup.git',
       icon: Wrench,
       accent: 'from-blue-500/20 via-cyan-400/10 to-transparent',
       number: '03',
@@ -154,7 +156,7 @@ const Projects = ({ id, isDarkMode }) => {
 
                   <div className="mt-auto flex items-center gap-3">
                     <a
-                      href='https://internship-job-finding-platform-five.vercel.app/'
+                      href={project.live || 'https://internship-job-finding-platform-five.vercel.app/'}
                       target="_blank"
                       rel="noreferrer"
                       className="group/view inline-flex flex-1 items-center justify-center gap-2 rounded-lg gradient-bg px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-primary/15 transition-all duration-300 hover:-translate-y-0.5 hover:brightness-110"
