@@ -55,7 +55,7 @@ const Navbar = ({ activeSection, isDarkMode, setIsDarkMode }) => {
           className="group inline-flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-xl gradient-bg text-sm font-bold text-white shadow-lg shadow-primary/20 transition-transform group-hover:-rotate-3">
-            S
+            SA
           </span>
           <span className={`text-base font-semibold tracking-tight ${isDarkMode ? 'text-white' : 'text-lightText'}`}>
             Silitu <span className="gradient-text">Agalu</span>
@@ -72,7 +72,7 @@ const Navbar = ({ activeSection, isDarkMode, setIsDarkMode }) => {
                 href={item.href}
                 onClick={(event) => scrollToSection(event, item.href)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative py-2 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary ${
+                className={`relative py-2 text-base font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary ${
                   isActive ? 'text-primary' : mutedLink
                 }`}
               >
@@ -124,7 +124,7 @@ const Navbar = ({ activeSection, isDarkMode, setIsDarkMode }) => {
                   href={item.href}
                   onClick={(event) => scrollToSection(event, item.href)}
                   aria-current={isActive ? 'page' : undefined}
-                  className={`block rounded-lg px-3 py-2.5 text-sm font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${
+                  className={`block rounded-lg px-3 py-2.5 text-base font-medium transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary ${
                     isActive
                       ? isDarkMode
                         ? 'bg-primary/10 text-violet-300'
